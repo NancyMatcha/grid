@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>圆的面积｜方格探索与数学发现</title>
+<style>
+:root{--ink:#203047;--muted:#66758a;--blue:#3978d5;--blue2:#eaf2ff;--green:#2b9a70;--green2:#e6f6ef;--yellow:#f4c95d;--yellow2:#fff4cf;--line:#dce5ef;--paper:#fff;--bg:#f4f8fc;--purple:#8066c7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei",system-ui,sans-serif}
+header{background:linear-gradient(120deg,#eaf4ff,#effaf4);padding:25px max(22px,calc((100% - 1240px)/2)) 22px;border-bottom:1px solid #dce8f1}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#55799d;font-weight:700}.head{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}h1{font-size:clamp(25px,4vw,36px);margin:8px 0 5px;letter-spacing:1px}.sub{color:var(--muted);margin:0}.pill{background:#fff;border:1px solid #d6e5ef;padding:8px 13px;border-radius:999px;font-size:13px;color:#54708d}
+main{max-width:1240px;margin:22px auto;padding:0 18px 40px}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,.85fr);gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 20px #284b6810;padding:18px;margin-bottom:16px}.card h2{font-size:18px;margin:0 0 14px}.card h3{font-size:15px;margin:0 0 10px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}.seg{border:1px solid var(--line);background:#fff;color:#506177;padding:9px 13px;border-radius:10px;cursor:pointer;font-weight:600}.seg.active{background:var(--blue2);border-color:#9dbce9;color:#245ca8}.seg.green.active{background:var(--green2);border-color:#9bd7bd;color:#20734f}
+.stage{background:#f8fbff;border:1px solid #e2ebf5;border-radius:14px;padding:10px;position:relative}.canvas-wrap{width:100%;height:min(60vw,590px);min-height:360px;display:flex;align-items:center;justify-content:center;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}.hint{font-size:12px;color:var(--muted);margin:8px 4px 2px;line-height:1.6}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#53647a;margin:10px 3px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.control{background:#fbfdff;border:1px solid #e8eef5;border-radius:12px;padding:12px}.control label{font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:8px}.value{color:var(--blue);font-size:18px;font-weight:800}input[type=range]{width:100%;accent-color:var(--blue);margin:12px 0 4px}.range-label{display:flex;justify-content:space-between;color:#8190a3;font-size:11px}.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#f7faff;border:1px solid #e5edf7;padding:12px;border-radius:12px}.stat small{color:var(--muted);display:block;margin-bottom:5px}.stat strong{font-size:22px}.stat em{font-size:12px;color:var(--muted);font-style:normal;margin-left:3px}.method{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:9px}.method .top{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:13px}.method p{font-size:12px;color:var(--muted);margin:7px 0 0;line-height:1.55}.method b{font-size:19px;color:#245ca8}.note{font-size:12px;color:#66758a;line-height:1.6;background:#f6f9fc;padding:10px 12px;border-radius:10px;margin-top:10px}.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--blue);color:white}.btn.secondary{background:#edf3fa;color:#36536f}.btn.green{background:var(--green)}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.assistant{background:linear-gradient(135deg,#f2f0ff,#f2f8ff);border:1px solid #e0dcf5;border-radius:14px;padding:14px}.bot{display:flex;align-items:center;gap:10px;margin-bottom:9px}.avatar{width:38px;height:38px;border-radius:13px;background:#fff;display:grid;place-items:center;font-size:23px}.bot strong{font-size:14px}.bot small{display:block;color:#77829a;font-size:11px}.bubble{background:white;padding:12px;border-radius:12px;font-size:13px;line-height:1.7;color:#43536a;min-height:62px}.question{margin-top:10px;font-size:12px;color:#6b5ba4;font-weight:700}.answer{display:flex;gap:6px;margin-top:8px}.answer input{min-width:0;flex:1;border:1px solid #d8dfeb;border-radius:9px;padding:9px;font:inherit;font-size:12px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:9px 7px;border-bottom:1px solid #edf1f6;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:#64748b;background:#f8fafc}.small{font-size:12px;color:var(--muted);line-height:1.6}.progress{height:7px;background:#e8edf4;border-radius:9px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#6aa7e9,#55bb91);width:0}.footer{text-align:center;color:#8a97a8;font-size:11px;padding:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.canvas-wrap{height:76vw;min-height:320px}.controls{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.controls{grid-template-columns:1fr}.card{padding:14px}main{padding:0 10px 28px}.canvas-wrap{min-height:290px}}
+
+/* 学生版学习报告 */
+.report-modal{display:none;position:fixed;inset:0;background:#17283d99;z-index:9999;padding:20px;overflow:auto}
+.report-modal.open{display:block}.report-sheet{max-width:850px;margin:20px auto;background:#fff;border-radius:18px;padding:28px;box-shadow:0 18px 60px #10243b40}
+.report-head{text-align:center;border-bottom:2px solid #dce8f4;padding-bottom:16px;margin-bottom:18px}
+.report-head h2{font-size:25px;margin:0 0 8px}.report-sub{color:#718096;font-size:13px}
+.report-section{margin:18px 0}.report-section h3{font-size:16px;margin:0 0 10px;color:#245b91}
+.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.report-item{background:#f5f9fe;border:1px solid #e3edf7;border-radius:12px;padding:12px}
+.report-item small{display:block;color:#6b7c90;margin-bottom:5px}.report-item strong{font-size:20px;color:#203c5b}
+.report-result{background:#edf8f2;border:1px solid #ccebd9;border-radius:14px;padding:17px;text-align:center}
+.report-result strong{font-size:30px;color:#21835b;display:block}.report-result span{font-size:13px;color:#577567}
+.report-table{width:100%;border-collapse:collapse;font-size:13px}.report-table th,.report-table td{padding:9px;border-bottom:1px solid #e8eef5;text-align:left;white-space:normal}
+.report-answers{padding-left:22px;line-height:1.8}.report-actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin-bottom:12px}
+.report-close{background:#edf3fa;color:#36536f}.report-empty{color:#7b8795;background:#f7f9fc;padding:12px;border-radius:10px}
+@media(max-width:600px){.report-sheet{padding:18px;margin:4px auto}.report-grid{grid-template-columns:1fr}.report-head h2{font-size:21px}}
+@media print{body *{visibility:hidden!important}.report-modal,.report-modal *{visibility:visible!important}.report-modal{display:block!important;position:absolute;inset:0;background:#fff;padding:0;overflow:visible}.report-sheet{box-shadow:none;border-radius:0;margin:0;max-width:none;padding:12mm}.report-actions{display:none!important}}
+
+</style>
+</head>
+<body>
+<header><div class="head"><div><div class="eyebrow">小学数学 · 六年级上册 · 圆</div><h1>圆的面积：方格探索与数学发现</h1><p class="sub">从一个个小方格出发，观察、估算、比较，发现圆面积的奥秘。</p></div><div class="pill">互动数学实验室 · 可离线使用</div></div></header>
+<main>
+  <div class="card">
+    <h2>① 从问题开始</h2>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <div style="font-size:38px">◉</div><div style="flex:1;min-width:220px"><strong>已知圆的半径是 10cm，你能想办法求出这个圆的面积吗？</strong><div class="small" style="margin-top:5px">先不要急着使用公式。试着用小方格数一数，再比较不同的估算方法。</div></div>
+    </div>
+  </div>
+  <div class="layout">
+    <section>
+      <div class="card">
+        <h2>② 选择探究方式</h2>
+        <div class="toolbar" id="shapeTabs">
+          <button class="seg active" data-shape="quarter">1/4圆探究</button><button class="seg" data-shape="full">整圆探究</button>
+        </div>
+        <div class="toolbar" id="modeTabs">
+          <button class="seg green active" data-mode="auto">✦ 智能扫描数格子</button><button class="seg green" data-mode="manual">✋ 手动数格子</button>
+        </div>
+        <div class="stage">
+          <div class="canvas-wrap"><canvas id="gridCanvas" aria-label="圆形方格探究区域"></canvas></div>
+          <div class="legend"><span><i class="dot" style="background:#f5d36d"></i>完整方格</span><span><i class="dot" style="background:#8bd4b0"></i>不完整方格</span><span><i class="dot" style="background:#e8edf2"></i>圆外区域</span><span><i class="dot" style="background:#75a8ed"></i>手动已标记</span></div>
+          <div class="hint" id="canvasHint">智能扫描模式：点击“开始扫描”，程序将根据圆与方格的位置自动分类。可拖动下方滑条改变方格大小。</div>
+        </div>
+        <div class="controls">
+          <div class="control"><label>方格边长 <span class="value" id="gridVal">1.0 cm</span></label><input id="gridSlider" type="range" min="0.1" max="1" step="0.1" value="1"><div class="range-label"><span>0.1cm · 更精细</span><span>1.0cm · 较粗</span></div></div>
+          <div class="control"><label>圆的半径 <span class="value" id="radiusVal">10 cm</span></label><input id="radiusSlider" type="range" min="2" max="15" step="1" value="10"><div class="range-label"><span>2cm</span><span>15cm</span></div></div>
+        </div>
+        <div class="actions" id="autoActions"><button class="btn" id="scanBtn">开始智能扫描</button><button class="btn secondary" id="compareBtn">查看结果对比</button></div>
+        <div class="actions" id="manualActions" style="display:none"><button class="seg active" data-mark="full" id="markFull">标记：完整方格</button><button class="seg" data-mark="partial" id="markPartial">标记：不完整方格</button><button class="btn green" id="finishManual">完成手动统计</button><button class="btn secondary" id="undoBtn">撤销上一步</button><button class="btn secondary" id="clearBtn">清空标记</button><button class="btn secondary" id="showAutoBtn">显示智能扫描结果</button></div>
+        <div class="small" id="modeExplain" style="margin-top:9px">智能扫描由程序根据几何位置自动分类，不使用摄像头；扫描完成后可查看统计结果。</div>
+      </div>
+      <div class="card">
+        <h2>③ 观察不同方格大小的结果</h2>
+        <p class="small">每次改变方格边长，重新扫描后，系统会记录当前估算结果。你可以比较不同精细程度下的估算误差。</p>
+        <div class="tablewrap"><table><thead><tr><th>方格边长</th><th>完整格</th><th>不完整格</th><th>半格估算面积</th><th>误差</th></tr></thead><tbody id="historyBody"><tr><td colspan="5" style="text-align:center;color:#8794a5">完成一次扫描后，这里会出现探究记录。</td></tr></tbody></table></div>
+        <div class="note">思考：方格越小，估算结果通常越接近圆的真实面积吗？观察数据后再下结论。不同网格位置和边界划分可能使误差出现小幅波动。</div>
+      </div>
+    </section>
+    <aside>
+      <div class="card">
+        <h2>④ 方格统计结果</h2>
+        <div class="statgrid">
+          <div class="stat"><small>完整方格</small><strong id="fullCount">—</strong><em>个</em></div>
+          <div class="stat"><small>不完整方格</small><strong id="partialCount">—</strong><em>个</em></div>
+          <div class="stat"><small>圆外方格 / 未标记外格</small><strong id="outsideCount">—</strong><em>个</em></div>
+          <div class="stat"><small>统计范围</small><strong id="scopeText" style="font-size:16px">1/4圆</strong></div>
+          <div class="stat"><small>当前方格边长</small><strong id="sizeText" style="font-size:18px">1.0cm</strong></div>
+        </div>
+        <div class="method"><div class="top"><span>方法一：只数完整方格</span><b id="m1">— cm²</b></div><p id="formula1">完整方格数 × 每格面积</p></div>
+        <div class="method"><div class="top"><span>方法二：不完整方格全部计入</span><b id="m2">— cm²</b></div><p id="formula2">（完整方格数＋不完整方格数）× 每格面积</p></div>
+        <div class="method"><div class="top"><span>方法三：不完整方格按半格估算</span><b id="m3">— cm²</b></div><p id="formula3">（完整方格数＋不完整方格数÷2）× 每格面积</p></div>
+        <div class="note" id="resultNote">开始扫描后，将根据当前网格自动计算。1/4圆模式下，估算结果会乘以4。</div>
+      </div>
+      <div class="card">
+        <h2>⑤ AI数学学习伙伴</h2>
+        <div class="assistant">
+          <div class="bot"><div class="avatar">🤖</div><div><strong>小圆老师</strong><small>启发式探究伙伴 · 演示版</small></div></div>
+          <div class="bubble" id="aiBubble">你好！先观察圆边缘的小方格：它们和圆内部完整的小方格有什么不同？你可以切换1/4圆与整圆，也可以试试智能扫描和手动统计。</div>
+          <div class="question" id="aiQuestion">试着回答：只统计完整方格，会不会漏掉一部分面积？</div>
+          <div class="answer"><input id="studentAnswer" placeholder="写下你的想法…"><button class="btn" id="sendAnswer">发送</button></div>
+        </div>
+        <p class="small" style="margin:10px 2px 0">说明：当前为本地规则驱动的教学演示，不代表已接入真实大语言模型。它会结合当前探究状态提供提示。</p>
+      </div>
+      <div class="card">
+        <h2>⑥ 探究小结</h2>
+        <div class="small" id="summaryText">完成一次扫描或手动统计后，可以查看估算结果。试着说一说：哪种方法更接近真实面积？方格大小改变后又有什么发现？</div>
+        <div class="actions"><button class="btn secondary" id="exportBtn">查看学生版学习记录</button><button class="btn secondary" id="resetBtn">重置本次探究</button></div>
+        <div class="small" id="recordStatus" style="margin-top:8px">本地记录：0次扫描 · 0次手动操作 · 0条回答</div>
+      </div>
+    </aside>
+  </div>
+  <div class="card">
+    <h2>⑦ 教材中的经典估算示例</h2>
+    <p class="small">教材以半径10cm、边长1cm的小方格为例，先统计1/4圆，再乘以4。下面展示教材中的示例计算；它是教学示例数据，与上方程序按实际几何位置实时统计的数据分开呈现。</p>
+    <div class="statgrid">
+      <div class="stat"><small>只数完整方格</small><strong>69 × 4 = 276</strong><em>cm²</em></div>
+      <div class="stat"><small>不完整方格全部计入</small><strong>86 × 4 = 344</strong><em>cm²</em></div>
+      <div class="stat"><small>不完整方格按半格估算</small><strong>77.5 × 4 = 310</strong><em>cm²</em></div>
+      <div class="stat"><small>教材近似结论</small><strong>约 310</strong><em>cm²</em></div>
+    </div>
+    <div class="note">教材中的310cm²是近似估算值，不是精确值。通过改变方格大小，继续探索怎样让估算更加精细。</div>
+  </div>
+  <div class="card">
+    <h2>⑧ 从估算走向数学规律</h2>
+    <p class="small">当你完成方格探究后，再揭开圆面积公式。圆的面积与半径的平方有关：</p>
+    <div style="font-size:clamp(25px,4vw,36px);font-weight:800;color:#2b67b4;text-align:center;padding:12px">S = πr²</div>
+    <p class="small">思考：如果半径变成原来的2倍，圆的面积会变成原来的多少倍？请结合半径滑条和估算结果解释你的想法。</p>
+  </div>
+  <div class="footer">圆的面积 · 方格探索与数学发现 ｜ 独立HTML教学演示，可离线打开</div>
+</main>
+
+<div class="report-modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+ <div class="report-sheet">
+  <div class="report-actions">
+   <button class="btn secondary report-close" id="closeReport">关闭</button>
+   <button class="btn green" id="printReport">打印／保存为PDF</button>
+  </div>
+  <div id="reportContent"></div>
+ </div>
+</div>
+<script>
+(() => {
+const $=id=>document.getElementById(id);
+const canvas=$('gridCanvas'),ctx=canvas.getContext('2d');
+let shape='quarter',mode='auto',r=10,s=1,scanDone=false,showAuto=false,manualMarks=new Map(),undoStack=[],history=[],records={scans:0,manual:0,answers:[]},lastStats=null;
+let cells=[],cellLookup=new Map(),view=null,scanTimer=null,manualCategory='full';
+let drawing=false,activePointerId=null,lastStrokePoint=null,strokeVisited=new Set();
+const fmt=n=>Number(n.toFixed(3)).toString();
+const trueArea=()=>Math.PI*r*r;
+function makeCells(){
+  cells=[]; const step=s, eps=1e-9;
+  if(shape==='quarter'){
+    const n=Math.ceil(r/step);
+    for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+      const x0=i*step,y0=j*step,x1=x0+step,y1=y0+step;
+      const minX=x0,minY=y0,maxX=x1,maxY=y1;
+      const minD=Math.hypot(minX,minY),maxD=Math.hypot(maxX,maxY);
+      const kind=minD>=r-eps?'outside':(maxD<=r+eps?'full':'partial');
+      cells.push({i,j,x0,y0,x1,y1,kind});
+    }
+  } else {
+    const n=Math.ceil(r/step);
+    for(let j=-n;j<n;j++)for(let i=-n;i<n;i++){
+      const x0=i*step,y0=j*step,x1=x0+step,y1=y0+step;
+      const nx=Math.max(x0,Math.min(0,x1)),ny=Math.max(y0,Math.min(0,y1));
+      const minD=Math.hypot(nx,ny);
+      const maxD=Math.max(Math.hypot(x0,y0),Math.hypot(x0,y1),Math.hypot(x1,y0),Math.hypot(x1,y1));
+      const kind=minD>=r-eps?'outside':(maxD<=r+eps?'full':'partial');
+      cells.push({i,j,x0,y0,x1,y1,kind});
+    }
+  }
+  cellLookup=new Map(cells.map(c=>[key(c),c]));
+}
+function resize(){
+ const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+ canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);draw();
+}
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);
+ const pad=24,side=Math.min(w,h)-pad*2;
+ const extent=shape==='quarter'?Math.ceil(r/s)*s:r;
+ const span=shape==='quarter'?extent:2*extent;
+ const scale=side/span;const ox=shape==='quarter'?(w-side)/2:(w-side)/2+side/2;
+ const oy=shape==='quarter'?(h-side)/2+side:(h-side)/2+side/2;
+ view={scale,ox,oy,w,h};
+ // light background and subtle axes
+ ctx.fillStyle='#fbfdff';ctx.fillRect(0,0,w,h);
+ ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);
+ // cells
+ const cellArea=s*s;
+ for(const c of cells){
+   let fill='#e8edf2';
+   if(mode==='manual'&&!showAuto){
+     const mark=manualMarks.get(key(c));
+     if(mark==='full')fill='#f5d36d';
+     else if(mark==='partial')fill='#8bd4b0';
+     else if(mark==='outside')fill='#dce3eb';
+     else fill='#f2f5f8';
+   }else fill=c.kind==='full'?'#f5d36d':(c.kind==='partial'?'#8bd4b0':'#e8edf2');
+   ctx.fillStyle=fill;
+   const x=c.x0, y=-c.y1;
+   ctx.fillRect(x,y,stepPx(),stepPx());
+   ctx.strokeStyle='#cbd5e1';ctx.lineWidth=0.012;ctx.strokeRect(x,y,stepPx(),stepPx());
+ }
+ // circle boundary
+ ctx.beginPath();
+ if(shape==='quarter'){ctx.arc(0,0,r, -Math.PI/2,0,false);ctx.moveTo(0,0);ctx.lineTo(r,0);ctx.moveTo(0,0);ctx.lineTo(0,-r);}
+ else {ctx.arc(0,0,r,0,Math.PI*2);}
+ ctx.strokeStyle='#345b86';ctx.lineWidth=Math.max(.025,1.5/scale);ctx.stroke();
+ // radius lines and center
+ ctx.strokeStyle='#e16b62';ctx.lineWidth=Math.max(.02,1.3/scale);
+ if(shape==='quarter'){ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(r,0);ctx.moveTo(0,0);ctx.lineTo(0,-r);ctx.stroke();}
+ else {ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(r,0);ctx.stroke();}
+ ctx.fillStyle='#243b53';ctx.beginPath();ctx.arc(0,0,Math.max(.04,3/scale),0,Math.PI*2);ctx.fill();
+ ctx.restore();
+ ctx.fillStyle='#64748b';ctx.font='12px Microsoft YaHei';ctx.textAlign='left';
+ ctx.fillText(shape==='quarter'?'O（圆心）':'O（圆心）',Math.max(8,ox+5),Math.min(h-8,oy+16));
+ ctx.fillText('r = '+r+' cm',Math.min(w-75,ox+Math.min(r*scale*.45,90)),Math.max(15,oy-8));
+ if(mode==='manual'&&!showAuto){
+   ctx.fillStyle='#42678e';ctx.textAlign='center';ctx.fillText('选择标记类别后，按住鼠标拖动即可连续标记经过的方格',w/2,h-8);
+ }
+}
+function stepPx(){return s}
+function key(c){return c.i+','+c.j}
+function statsFromAuto(){
+ let full=0,partial=0,outside=0;
+ cells.forEach(c=>{if(c.kind==='full')full++;else if(c.kind==='partial')partial++;else outside++;});
+ const factor=shape==='quarter'?4:1,area=s*s;
+ return {full,partial,outside,m1:full*area*factor,m2:(full+partial)*area*factor,m3:(full+partial/2)*area*factor,factor};
+}
+function statsFromManual(){
+ let full=0,partial=0,outside=0;
+ for(const v of manualMarks.values()){if(v==='full')full++;if(v==='partial')partial++;if(v==='outside')outside++;}
+ const factor=shape==='quarter'?4:1,area=s*s;
+ return {full,partial,outside,m1:full*area*factor,m2:(full+partial)*area*factor,m3:(full+partial/2)*area*factor,factor};
+}
+function currentStats(){return mode==='manual'&&!showAuto?statsFromManual():(lastStats||statsFromAuto());}
+function updateStats(st){
+ $('fullCount').textContent=st.full.toLocaleString();$('partialCount').textContent=st.partial.toLocaleString();$('outsideCount').textContent=(st.outside||0).toLocaleString();
+ $('scopeText').textContent=shape==='quarter'?'1/4圆':'整圆';$('sizeText').textContent=s.toFixed(1)+'cm';
+ $('m1').textContent=fmt(st.m1)+' cm²';$('m2').textContent=fmt(st.m2)+' cm²';$('m3').textContent=fmt(st.m3)+' cm²';
+ const area=s*s,f=st.factor;
+ $('formula1').textContent=`${st.full} × ${fmt(area)} × ${f} = ${fmt(st.m1)} cm²`;
+ $('formula2').textContent=`(${st.full} + ${st.partial}) × ${fmt(area)} × ${f} = ${fmt(st.m2)} cm²`;
+ $('formula3').textContent=`(${st.full} + ${st.partial} ÷ 2) × ${fmt(area)} × ${f} = ${fmt(st.m3)} cm²`;
+ $('resultNote').textContent=shape==='quarter'?'以上为1/4圆估算结果，已乘以4换算为整圆面积。':'以上为整圆直接统计结果，无需再乘以4。';
+}
+function updateAll(){
+ $('gridVal').textContent=s.toFixed(1)+' cm';$('radiusVal').textContent=r+' cm';
+ makeCells();draw();
+ if(mode==='auto'){lastStats=statsFromAuto();updateStats(lastStats);}
+ else {updateStats(showAuto?(lastStats||statsFromAuto()):statsFromManual());}
+ $('canvasHint').textContent=mode==='auto'?'智能扫描模式：点击“开始智能扫描”，程序将根据圆与方格的位置自动分类。':'手动模式：点击单格，或按住鼠标左键拖动连续标记；触屏设备可点按或滑动。';
+}
+function setMode(m){
+ mode=m;showAuto=false;
+ document.querySelectorAll('#modeTabs button').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
+ $('autoActions').style.display=m==='auto'?'flex':'none';$('manualActions').style.display=m==='manual'?'flex':'none';
+ $('modeExplain').textContent=m==='auto'?'智能扫描由程序根据几何位置自动分类，不使用摄像头；扫描完成后可查看统计结果。':'先选择“完整方格”或“不完整方格”，然后直接点击单格，或按住鼠标左键拖动连续标记；触屏设备可用手指点按或滑动。每个格子每次只计一次。';
+ updateAll();
+}
+function setShape(sh){shape=sh;manualMarks.clear();undoStack=[];scanDone=false;lastStats=null;document.querySelectorAll('#shapeTabs button').forEach(b=>b.classList.toggle('active',b.dataset.shape===sh));updateAll();}
+function addHistory(st){
+ const rec={s,full:st.full,partial:st.partial,area:st.m3,error:Math.abs(st.m3-trueArea())};
+ const idx=history.findIndex(x=>x.s===s&&x.shape===shape);
+ rec.shape=shape;
+ if(idx>=0)history[idx]=rec;else history.push(rec);
+ history.sort((a,b)=>b.s-a.s);
+ renderHistory();
+}
+function renderHistory(){
+ const body=$('historyBody');
+ if(!history.length){body.innerHTML='<tr><td colspan="5" style="text-align:center;color:#8794a5">完成一次扫描后，这里会出现探究记录。</td></tr>';return;}
+ body.innerHTML=history.map(x=>`<tr><td>${x.s.toFixed(1)}cm · ${x.shape==='quarter'?'1/4圆':'整圆'}</td><td>${x.full}</td><td>${x.partial}</td><td>${fmt(x.area)}cm²</td><td>${fmt(x.error)}cm²</td></tr>`).join('');
+}
+function scan(){
+ clearInterval(scanTimer);$('scanBtn').disabled=true;$('scanBtn').textContent='扫描中…';
+ // brief progressive visual scan; geometric classification is already calculated by makeCells
+ let count=0;const total=5;
+ scanTimer=setInterval(()=>{
+   count++;$('canvasHint').textContent='正在扫描网格边界… '+Math.round(count/total*100)+'%';
+   if(count>=total){
+     clearInterval(scanTimer);lastStats=statsFromAuto();scanDone=true;records.scans++;
+     $('scanBtn').disabled=false;$('scanBtn').textContent='重新扫描';
+     updateStats(lastStats);addHistory(lastStats);draw();
+     $('canvasHint').textContent='扫描完成！黄色为完整方格，绿色为不完整方格。你可以切换方格大小继续比较。';
+     $('summaryText').textContent=`本次${shape==='quarter'?'1/4圆':'整圆'}探究中，半格估算面积为${fmt(lastStats.m3)}cm²，与程序参考面积${fmt(trueArea())}cm²相差${fmt(Math.abs(lastStats.m3-trueArea()))}cm²。试着解释误差从哪里来。`;
+     $('recordStatus').textContent=`本地记录：${records.scans}次扫描 · ${records.manual}次手动操作 · ${records.answers.length}条回答`;
+   }
+ },100);
+}
+function canvasPoint(evt){
+ const rect=canvas.getBoundingClientRect();
+ const x=evt.clientX-rect.left,y=evt.clientY-rect.top;
+ // Canvas 的绘图坐标 y 轴向下；方格绘制位置是 (x0, -y1)。
+ // 点击命中也必须使用同一套 Canvas 坐标，不能再反转 y 轴。
+ return {x:(x-view.ox)/view.scale, y:(y-view.oy)/view.scale};
+}
+function cellAtPoint(p){
+ // 由网格坐标直接计算行列，避免在大量小方格中逐一搜索。
+ const i=Math.floor((p.x+1e-8)/s);
+ const j=Math.floor((-p.y+1e-8)/s);
+ return cellLookup.get(i+','+j)||null;
+}
+function paintAtPoint(p){
+ const c=cellAtPoint(p);
+ if(!c)return false;
+ const k=key(c);
+ if(strokeVisited.has(k))return false; // 同一笔划经过同一格只计一次
+ strokeVisited.add(k);
+ const old=manualMarks.get(k);
+ if(old===manualCategory)return false;
+ undoStack.push({k,old});
+ manualMarks.set(k,manualCategory);
+ records.manual++;
+ return true;
+}
+function paintSegment(from,to){
+ const dx=to.x-from.x,dy=to.y-from.y;
+ const distance=Math.hypot(dx,dy);
+ // 加密采样，降低鼠标移动较快时跳过中间方格的概率。
+ const samples=Math.max(1,Math.ceil(distance/(s*0.22)));
+ let changed=false;
+ for(let n=0;n<=samples;n++){
+   const f=n/samples;
+   if(paintAtPoint({x:from.x+dx*f,y:from.y+dy*f}))changed=true;
+ }
+ return changed;
+}
+function updateManualDisplay(){
+ updateStats(statsFromManual());
+ draw();
+ $('recordStatus').textContent=`本地记录：${records.scans}次扫描 · ${records.manual}个方格已标记 · ${records.answers.length}条回答`;
+}
+function pointerDown(evt){
+ // 仅在手动模式响应主指针；兼容鼠标、触控笔和触屏。
+ if(mode!=='manual'||showAuto||!view||(evt.pointerType==='mouse'&&evt.button!==0))return;
+ evt.preventDefault();
+ drawing=true;activePointerId=evt.pointerId;strokeVisited=new Set();
+ try{canvas.setPointerCapture(evt.pointerId);}catch(e){}
+ lastStrokePoint=canvasPoint(evt);
+ paintAtPoint(lastStrokePoint);
+ updateManualDisplay();
+}
+function pointerMove(evt){
+ if(!drawing||evt.pointerId!==activePointerId||mode!=='manual'||showAuto||!view)return;
+ evt.preventDefault();
+ // 使用浏览器提供的 coalesced events，快速拖动时尽量不漏格。
+ const points=typeof evt.getCoalescedEvents==='function'?evt.getCoalescedEvents():[evt];
+ let changed=false;
+ for(const item of points){const p=canvasPoint(item);if(paintSegment(lastStrokePoint,p))changed=true;lastStrokePoint=p;}
+ if(changed)updateManualDisplay();
+}
+function pointerEnd(evt){
+ if(!drawing||evt.pointerId!==activePointerId)return;
+ drawing=false;activePointerId=null;lastStrokePoint=null;
+ strokeVisited=new Set();
+ try{if(canvas.hasPointerCapture(evt.pointerId))canvas.releasePointerCapture(evt.pointerId);}catch(e){}
+}
+canvas.addEventListener('pointerdown',pointerDown);
+// 点击单格也可完成标记；与 pointerdown 重复命中时会自动去重。
+canvas.addEventListener('click',evt=>{
+ if(mode!=='manual'||showAuto||!view)return;
+ const p=canvasPoint(evt);
+ if(paintAtPoint(p))updateManualDisplay();
+});
+canvas.addEventListener('pointermove',pointerMove);
+canvas.addEventListener('pointerup',pointerEnd);
+canvas.addEventListener('pointercancel',pointerEnd);
+canvas.addEventListener('lostpointercapture',pointerEnd);
+window.addEventListener('pointerup',pointerEnd);
+$('gridSlider').addEventListener('input',e=>{s=Number(e.target.value);manualMarks.clear();undoStack=[];lastStats=null;scanDone=false;$('scanBtn').textContent='开始智能扫描';$('scanBtn').disabled=false;updateAll();});
+$('radiusSlider').addEventListener('input',e=>{r=Number(e.target.value);manualMarks.clear();undoStack=[];lastStats=null;scanDone=false;$('scanBtn').textContent='开始智能扫描';$('scanBtn').disabled=false;updateAll();});
+document.querySelectorAll('#shapeTabs button').forEach(b=>b.addEventListener('click',()=>setShape(b.dataset.shape)));
+document.querySelectorAll('#modeTabs button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+$('scanBtn').addEventListener('click',scan);
+ document.querySelectorAll('[data-mark]').forEach(b=>b.addEventListener('click',()=>{
+   manualCategory=b.dataset.mark;
+   document.querySelectorAll('[data-mark]').forEach(x=>x.classList.toggle('active',x===b));
+ }));
+$('compareBtn').addEventListener('click',()=>{const st=lastStats||statsFromAuto();const err=Math.abs(st.m3-trueArea());$('summaryText').textContent=`当前半格估算值为${fmt(st.m3)}cm²，程序参考值为${fmt(trueArea())}cm²，绝对误差为${fmt(err)}cm²。估算值是近似值；可以改变方格边长，观察误差如何变化。`;});
+$('finishManual').addEventListener('click',()=>{showAuto=false;const st=statsFromManual();updateStats(st);$('summaryText').textContent=`你手动标记了${st.full}个完整方格和${st.partial}个不完整方格。当前手动半格估算为${fmt(st.m3)}cm²。未点击标记的格子不会自动计入，请与智能扫描结果比较。`;});
+$('undoBtn').addEventListener('click',()=>{const a=undoStack.pop();if(!a)return;if(a.old)manualMarks.set(a.k,a.old);else manualMarks.delete(a.k);updateStats(statsFromManual());draw();});
+$('clearBtn').addEventListener('click',()=>{manualMarks.clear();undoStack=[];showAuto=false;updateStats(statsFromManual());draw();});
+$('showAutoBtn').addEventListener('click',()=>{showAuto=true;lastStats=statsFromAuto();updateStats(lastStats);draw();$('canvasHint').textContent='当前显示智能扫描分类结果。切回手动数格子后可继续自主标记。';});
+$('sendAnswer').addEventListener('click',()=>{
+ const val=$('studentAnswer').value.trim();if(!val)return;
+ records.answers.push({text:val,time:new Date().toLocaleString()});$('studentAnswer').value='';
+ const st=mode==='manual'&&!showAuto?statsFromManual():(lastStats||statsFromAuto());
+ let reply='谢谢你的思考！再结合图上的方格观察一下：哪些部分被计入了，哪些部分可能被遗漏？';
+ if(/漏|会|边缘|不完整/.test(val))reply='你已经注意到圆边缘的不完整方格了！如果只数完整方格，确实会漏掉一部分面积。你能想出怎样估算这些小块吗？';
+ else if(/半|一半|平均/.test(val))reply='这是一个很好的估算思路！可以把边缘的不完整方格近似看作半格。试着比较“全部计入”和“按半格计入”的结果。';
+ else if(/小|准确|精细|误差/.test(val))reply='观察得不错！方格变小后，边界划分更精细。请把滑条从1.0cm逐步调到0.1cm，比较每次半格估算与参考值的差异。';
+ else if(/手动|智能|扫描/.test(val))reply=`你可以比较两种方式：手动统计需要逐格判断，智能扫描会依据几何位置自动分类。当前半格估算结果为${fmt(st.m3)}cm²。`;
+ $('aiBubble').textContent=reply;$('aiQuestion').textContent='继续想一想：你能用数据解释自己的发现吗？';
+ $('recordStatus').textContent=`本地记录：${records.scans}次扫描 · ${records.manual}次手动操作 · ${records.answers.length}条回答`;
+});
+$('studentAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')$('sendAnswer').click();});
+function escapeReportText(value){
+ return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function openStudentReport(){
+ const st=mode==='manual'&&!showAuto?statsFromManual():(lastStats|| (scanDone?statsFromAuto():null));
+ const area=st?st.m3:null, reference=trueArea();
+ const historyRows=history.length?history.map((x,i)=>`<tr><td>${i+1}</td><td>${x.shape==='quarter'?'1/4圆':'整圆'}</td><td>${x.s} cm</td><td>${x.full.toLocaleString()}</td><td>${x.partial.toLocaleString()}</td><td>${fmt(x.area)} cm²</td></tr>`).join(''):'<tr><td colspan="6">还没有完成扫描记录。完成扫描后，这里会自动出现每次探索的数据。</td></tr>';
+ const answerList=records.answers.length?`<ol class="report-answers">${records.answers.map(a=>`<li>${escapeReportText(a.text)} <span style="color:#8290a0;font-size:11px">（${escapeReportText(a.time)}）</span></li>`).join('')}</ol>`:'<div class="report-empty">你还没有提交思考回答。可以回到“小圆老师”那里写下自己的发现。</div>';
+ $('reportContent').innerHTML=`
+  <div class="report-head"><h2 id="reportTitle">圆的面积·方格探索学习报告</h2><div class="report-sub">我的数学探究成果 · ${new Date().toLocaleString()}</div></div>
+  <section class="report-section"><h3>一、我的探索条件</h3><div class="report-grid">
+   <div class="report-item"><small>圆的半径</small><strong>${r} cm</strong></div>
+   <div class="report-item"><small>方格边长</small><strong>${s.toFixed(1)} cm</strong></div>
+   <div class="report-item"><small>探索图形</small><strong>${shape==='quarter'?'1/4圆':'整圆'}</strong></div>
+   <div class="report-item"><small>探索方式</small><strong>${mode==='auto'?'智能扫描':'手动统计'}</strong></div>
+  </div></section>
+  <section class="report-section"><h3>二、这一次我发现了什么</h3>${st?`
+   <div class="report-grid">
+    <div class="report-item"><small>完整小方格</small><strong>${st.full.toLocaleString()} 格</strong></div>
+    <div class="report-item"><small>不完整小方格</small><strong>${st.partial.toLocaleString()} 格</strong></div>
+   </div>
+   <div class="report-result" style="margin-top:12px"><span>按“完整格＋半个不完整格”估算的圆面积</span><strong>${fmt(area)} cm²</strong><span>与圆面积参考值 ${fmt(reference)} cm² 相差 ${fmt(Math.abs(area-reference))} cm²</span></div>
+  `:'<div class="report-empty">目前还没有可显示的统计结果。请先回到网页完成一次智能扫描，或在手动模式中标记方格。</div>'}</section>
+  <section class="report-section"><h3>三、我的探索过程</h3><div class="report-grid">
+   <div class="report-item"><small>智能扫描次数</small><strong>${records.scans} 次</strong></div>
+   <div class="report-item"><small>手动标记操作</small><strong>${records.manual} 次</strong></div>
+  </div><div style="overflow-x:auto;margin-top:10px"><table class="report-table"><thead><tr><th>序号</th><th>图形</th><th>方格边长</th><th>完整格</th><th>不完整格</th><th>估算面积</th></tr></thead><tbody>${historyRows}</tbody></table></div></section>
+  <section class="report-section"><h3>四、我思考与回答</h3>${answerList}</section>
+  <section class="report-section"><h3>五、想一想</h3><div class="report-empty">1. 方格变得越小，估算结果有什么变化？<br>2. 为什么圆的边缘会出现不完整的方格？<br>3. 怎样利用这些方格估算圆的面积？</div></section>
+  <p class="report-sub" style="text-align:center;margin-top:24px">继续观察、比较和思考，你会有更多数学发现！</p>`;
+ $('reportModal').classList.add('open');
+}
+$('exportBtn').addEventListener('click',openStudentReport);
+$('closeReport').addEventListener('click',()=>$('reportModal').classList.remove('open'));
+$('reportModal').addEventListener('click',e=>{if(e.target===$('reportModal'))$('reportModal').classList.remove('open');});
+$('printReport').addEventListener('click',()=>window.print());
+$('resetBtn').addEventListener('click',()=>{history=[];records={scans:0,manual:0,answers:[]};manualMarks.clear();undoStack=[];lastStats=null;scanDone=false;renderHistory();setMode('auto');$('aiBubble').textContent='探究记录已重置。让我们重新开始：先观察圆边缘的小方格吧！';$('recordStatus').textContent='本地记录：0次扫描 · 0次手动操作 · 0条回答';$('summaryText').textContent='完成一次扫描或手动统计后，可以查看估算结果。';});
+window.addEventListener('resize',resize);
+updateAll();resize();
+})();
+</script>
+</body>
+</html>
